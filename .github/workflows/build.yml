@@ -7,26 +7,32 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      
+
+      - name: Setup Android SDK Environment
+        run: |
+          # ubuntu-latest already has the Android SDK pre-installed.
+          # We just need to set the environment variables so Gradle can find it.
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+
       - name: Make gradlew executable
         run: chmod +x gradlew
-      
-      - name: Build APK
-        run: ./gradlew assembleRelease
-      
-      - name: Upload APK
+
+      - name: Build Release APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: MakeReal-APK
+          name: MakeReal-Signed-APK
           path: app/build/outputs/apk/release/
