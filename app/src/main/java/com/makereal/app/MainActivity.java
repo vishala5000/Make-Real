@@ -109,15 +109,20 @@ public class MainActivity extends AppCompatActivity {
                     while ((len = in.read(buf)) != -1) out.write(buf, 0, len);
                 }
                 
-                runOnUiThread(() -> tvStatus.setText("🎨 Applying Cinematic Realism Engine..."));
+                runOnUiThread(() -> tvStatus.setText("🎨 Applying 100% Natural Camera Engine..."));
                 processedFile = new File(getCacheDir(), "processed_" + System.currentTimeMillis() + ".mp4");
                 
-                // 🎬 SAFER FFmpeg command - works reliably with GPL version
+                // 🎬 THE "100% NATURAL" FILTER PIPELINE
+                // 1. noise=alls=15:allf=t+u -> Subtle, realistic temporal sensor grain (breaks AI smoothness)
+                // 2. eq=contrast=1.08:brightness=-0.01:saturation=0.95 -> Fixes oversaturated/flat AI colors to match real camera dynamic range
+                // 3. unsharp=3:3:0.5 -> Micro-sharpening to recover natural textures
+                // 4. vignette=PI/6 -> Very mild, natural optical lens darkening at corners
+                // 5. -preset ultrafast -threads 0 -> Optimized for Galaxy A50s speed
                 String inputPath = tempInputFile.getAbsolutePath();
                 String outputPath = processedFile.getAbsolutePath();
                 
                 String cmd = "-hide_banner -y -i \"" + inputPath + "\" " +
-                             "-vf \"noise=alls=20:allf=t+u,eq=contrast=1.12:brightness=-0.02:saturation=1.08,unsharp=5:5:0.8\" " +
+                             "-vf \"noise=alls=15:allf=t+u,eq=contrast=1.08:brightness=-0.01:saturation=0.95,unsharp=3:3:0.5,vignette=PI/6\" " +
                              "-c:v libx264 -preset ultrafast -crf 23 -threads 0 " +
                              "-c:a copy -movflags +faststart \"" + outputPath + "\"";
                              
@@ -126,11 +131,11 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     if (ReturnCode.isSuccess(session.getReturnCode())) {
-                        tvStatus.setText("✅ Video is now CINEMATIC REAL!\nReady to save.");
+                        tvStatus.setText("✅ Video is now 100% NATURAL!\nReady to save.");
                         btnSave.setEnabled(true);
                         btnSave.setAlpha(1.0f);
                     } else {
-                        tvStatus.setText("❌ Processing failed. Try another video.");
+                        tvStatus.setText("❌ Processing failed. Try a shorter video.");
                         btnSelect.setEnabled(true);
                     }
                 });
@@ -148,7 +153,7 @@ public class MainActivity extends AppCompatActivity {
     private void saveToDownloads() {
         if (processedFile == null || !processedFile.exists()) return;
         try {
-            String fileName = "MakeReal_" + System.currentTimeMillis() + ".mp4";
+            String fileName = "MakeReal_Natural_" + System.currentTimeMillis() + ".mp4";
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ContentValues values = new ContentValues();
                 values.put(MediaStore.Video.Media.DISPLAY_NAME, fileName);
