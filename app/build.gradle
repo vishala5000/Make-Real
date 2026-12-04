@@ -12,9 +12,6 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
-        ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a'
-        }
     }
 
     splits {
@@ -26,7 +23,6 @@ android {
         }
     }
 
-    // 🌟 NATIVE SIGNING CONFIGURATION (Replaces fragile bash script)
     signingConfigs {
         release {
             storeFile file("../release.keystore")
