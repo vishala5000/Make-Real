@@ -112,21 +112,14 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> tvStatus.setText("🎨 Applying Cinematic Realism Engine..."));
                 processedFile = new File(getCacheDir(), "processed_" + System.currentTimeMillis() + ".mp4");
                 
-                // 🎬 ADVANCED CINEMATIC FILTER PIPELINE
-                // 1. noise=alls=20:allf=t+u -> Realistic camera sensor film grain (breaks AI smoothness)
-                // 2. eq=contrast=1.12:brightness=-0.02:saturation=1.08 -> Cinematic color grading
-                // 3. unsharp=5:5:0.8:3:3:0.4 -> Sharpen details AI smoothing destroyed
-                // 4. vignette=PI/4 -> Subtle lens vignette (mimics real camera optics)
-                // 5. curves=preset=cross_process -> Professional color curve
-                // 6. -preset ultrafast -tune fastdecode -> Maximum speed on low-end phones
-                // 7. -crf 23 -> High quality encoding
-                // 8. -threads 0 -> Use all CPU cores
-                // 9. -c:a copy -> Skip audio re-encoding (huge speed boost)
-                String cmd = "-hide_banner -y -i \"" + tempInputFile.getAbsolutePath() + "\" " +
-                             "-vf \"noise=alls=20:allf=t+u,eq=contrast=1.12:brightness=-0.02:saturation=1.08,unsharp=5:5:0.8:3:3:0.4,vignette=PI/4,curves=preset=cross_process\" " +
-                             "-c:v libx264 -preset ultrafast -tune fastdecode -crf 23 -threads 0 " +
-                             "-c:a copy -movflags +faststart \"" + 
-                             processedFile.getAbsolutePath() + "\"";
+                // 🎬 SAFER FFmpeg command - works reliably with GPL version
+                String inputPath = tempInputFile.getAbsolutePath();
+                String outputPath = processedFile.getAbsolutePath();
+                
+                String cmd = "-hide_banner -y -i \"" + inputPath + "\" " +
+                             "-vf \"noise=alls=20:allf=t+u,eq=contrast=1.12:brightness=-0.02:saturation=1.08,unsharp=5:5:0.8\" " +
+                             "-c:v libx264 -preset ultrafast -crf 23 -threads 0 " +
+                             "-c:a copy -movflags +faststart \"" + outputPath + "\"";
                              
                 FFmpegSession session = FFmpegKit.execute(cmd);
                 
