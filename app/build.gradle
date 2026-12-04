@@ -53,6 +53,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    // 🌟 UPDATED: Latest actively maintained drop-in replacement (v8.1.9)
+    // 🌟 THE CORRECT, MAINTAINED DEPENDENCY (v8.1.9)
     implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-min:8.1.9'
 }
