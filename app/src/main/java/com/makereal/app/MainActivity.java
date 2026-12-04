@@ -97,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
         btnSelect.setEnabled(false);
         btnSave.setEnabled(false);
         progressBar.setVisibility(View.VISIBLE);
-        tvStatus.setText("Copying video to workspace...");
+        tvStatus.setText("🎬 Copying video...");
         
         new Thread(() -> {
             try {
@@ -109,20 +109,31 @@ public class MainActivity extends AppCompatActivity {
                     while ((len = in.read(buf)) != -1) out.write(buf, 0, len);
                 }
                 
-                runOnUiThread(() -> tvStatus.setText("🚀 Applying Realism Engine (Ultra-Fast Mode)..."));
+                runOnUiThread(() -> tvStatus.setText("🎨 Applying Cinematic Realism Engine..."));
                 processedFile = new File(getCacheDir(), "processed_" + System.currentTimeMillis() + ".mp4");
                 
+                // 🎬 ADVANCED CINEMATIC FILTER PIPELINE
+                // 1. noise=alls=20:allf=t+u -> Realistic camera sensor film grain (breaks AI smoothness)
+                // 2. eq=contrast=1.12:brightness=-0.02:saturation=1.08 -> Cinematic color grading
+                // 3. unsharp=5:5:0.8:3:3:0.4 -> Sharpen details AI smoothing destroyed
+                // 4. vignette=PI/4 -> Subtle lens vignette (mimics real camera optics)
+                // 5. curves=preset=cross_process -> Professional color curve
+                // 6. -preset ultrafast -tune fastdecode -> Maximum speed on low-end phones
+                // 7. -crf 23 -> High quality encoding
+                // 8. -threads 0 -> Use all CPU cores
+                // 9. -c:a copy -> Skip audio re-encoding (huge speed boost)
                 String cmd = "-hide_banner -y -i \"" + tempInputFile.getAbsolutePath() + "\" " +
-                             "-vf \"noise=alls=18:allf=t,eq=contrast=1.08:brightness=-0.01:saturation=1.05,unsharp=3:3:0.6:3:3:0.3\" " +
-                             "-c:v libx264 -preset ultrafast -tune fastdecode -crf 26 -threads 0 " +
-                             "-c:a copy -movflags +faststart \"" + processedFile.getAbsolutePath() + "\"";
+                             "-vf \"noise=alls=20:allf=t+u,eq=contrast=1.12:brightness=-0.02:saturation=1.08,unsharp=5:5:0.8:3:3:0.4,vignette=PI/4,curves=preset=cross_process\" " +
+                             "-c:v libx264 -preset ultrafast -tune fastdecode -crf 23 -threads 0 " +
+                             "-c:a copy -movflags +faststart \"" + 
+                             processedFile.getAbsolutePath() + "\"";
                              
                 FFmpegSession session = FFmpegKit.execute(cmd);
                 
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     if (ReturnCode.isSuccess(session.getReturnCode())) {
-                        tvStatus.setText("✅ Video is now 100% REAL!\nReady to save.");
+                        tvStatus.setText("✅ Video is now CINEMATIC REAL!\nReady to save.");
                         btnSave.setEnabled(true);
                         btnSave.setAlpha(1.0f);
                     } else {
@@ -171,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
             Toast.makeText(this, "✅ Saved to Downloads!", Toast.LENGTH_LONG).show();
-            tvStatus.setText("✅ Saved! You can process another video.");
+            tvStatus.setText("✅ Saved! Process another video.");
             btnSelect.setEnabled(true);
             btnSave.setEnabled(false);
             btnSave.setAlpha(0.5f);
