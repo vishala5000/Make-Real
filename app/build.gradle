@@ -26,8 +26,19 @@ android {
         }
     }
 
+    // 🌟 NATIVE SIGNING CONFIGURATION (Replaces fragile bash script)
+    signingConfigs {
+        release {
+            storeFile file("../release.keystore")
+            storePassword "password123"
+            keyAlias "makeReal"
+            keyPassword "password123"
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
