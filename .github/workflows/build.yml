@@ -1,0 +1,67 @@
+name: Build Signed APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK (Pre-installed)
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "sdk.dir=/usr/local/lib/android/sdk" > local.properties
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build Release APK
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
+
+      - name: Generate signing key
+        run: |
+          keytool -genkeypair -v -keystore makereal.jks -alias makereal \
+            -keyalg RSA -keysize 2048 -validity 10950 \
+            -storepass makereal123 -keypass makereal123 \
+            -dname "CN=Make Real, OU=Apps, O=Make Real, L=Offline, ST=Offline, C=US"
+
+      - name: Sign APK with apksigner
+        run: |
+          set -eo pipefail
+          BT="/usr/local/lib/android/sdk/build-tools/34.0.0"
+          SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          if [ -z "$SRC" ]; then echo "APK not found"; exit 1; fi
+          
+          "$BT/zipalign" -f -p 4 "$SRC" aligned.apk
+          "$BT/apksigner" sign \
+            --ks makereal.jks --ks-key-alias makereal \
+            --ks-pass pass:makereal123 --key-pass pass:makereal123 \
+            --v1-signing-enabled true --v2-signing-enabled true \
+            --v3-signing-enabled true --v4-signing-enabled false \
+            --out MakeReal-Signed.apk aligned.apk
+            
+          "$BT/apksigner" verify --verbose MakeReal-Signed.apk
+          echo "✅ APK Successfully Signed!"
+          ls -lh MakeReal-Signed.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MakeReal-Signed-APK
+          path: MakeReal-Signed.apk
+          if-no-files-found: error
