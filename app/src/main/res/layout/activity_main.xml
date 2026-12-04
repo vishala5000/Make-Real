@@ -12,7 +12,7 @@
         app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="48dp"/>
 
     <TextView android:id="@+id/tvDesc" android:layout_width="0dp" android:layout_height="wrap_content"
-        android:text="Transform AI videos into 100% realistic footage. Ultra-fast processing."
+        android:text="Transform AI videos into cinematic reality with professional-grade filters."
         android:textColor="#94A3B8" android:textSize="16sp" android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/tvTitle" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="16dp"/>
 
