@@ -7,55 +7,28 @@
     android:background="#0F172A"
     android:padding="24dp">
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Make Real"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="48dp"/>
+    <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Make Real" android:textSize="32sp" android:textStyle="bold" android:textColor="#FFFFFF"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="48dp"/>
 
-    <TextView
-        android:id="@+id/tvDesc"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Transform AI-generated videos into 100% realistic footage using our free local enhancement engine."
-        android:textColor="#94A3B8"
-        android:textSize="16sp"
-        android:gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+    <TextView android:id="@+id/tvDesc" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:text="Transform AI videos into 100% realistic footage. Ultra-fast processing."
+        android:textColor="#94A3B8" android:textSize="16sp" android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="16dp"/>
 
-    <Button
-        android:id="@+id/btnSelect"
-        android:layout_width="0dp"
-        android:layout_height="60dp"
-        android:text="Select AI Video to Enhance"
-        android:textSize="18sp"
-        android:backgroundTint="#38BDF8"
-        android:textColor="#0F172A"
-        app:layout_constraintTop_toBottomOf="@id/tvDesc"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="32dp"/>
+    <Button android:id="@+id/btnSelect" android:layout_width="0dp" android:layout_height="60dp"
+        android:text="1. Select AI Video" android:textSize="18sp" android:backgroundTint="#38BDF8" android:textColor="#0F172A"
+        app:layout_constraintTop_toBottomOf="@id/tvDesc" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="32dp"/>
 
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Status: Waiting for video..."
-        android:textColor="#E2E8F0"
-        android:textSize="16sp"
-        android:gravity="center"
-        app:layout_constraintTop_toBottomOf="@id/btnSelect"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="32dp"/>
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:visibility="gone" android:indeterminateTint="#38BDF8"
+        app:layout_constraintTop_toBottomOf="@id/btnSelect" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="24dp"/>
 
+    <TextView android:id="@+id/tvStatus" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:text="Status: Waiting for video..." android:textColor="#E2E8F0" android:textSize="16sp" android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/progressBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="16dp"/>
+
+    <Button android:id="@+id/btnSave" android:layout_width="0dp" android:layout_height="60dp"
+        android:text="2. Save to Downloads" android:textSize="18sp" android:backgroundTint="#10B981" android:textColor="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/tvStatus" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="24dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
